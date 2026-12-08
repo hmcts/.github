@@ -23,6 +23,24 @@
   },
   "packageRules": [
     {
+      "description": "Do not automatically update Terraform providers",
+      "matchManagers": ["terraform"],
+      "matchDatasources": ["terraform-provider"],
+      "enabled": false
+    },
+    {
+      "description": "Do not automatically update Terraform CLI versions",
+      "matchManagers": ["terraform-version"],
+      "enabled": false
+    },
+    {
+      "description": "Do not automatically update required Terraform versions",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_version"],
+      "matchPackageNames": ["hashicorp/terraform"],
+      "enabled": false
+    },
+    {
       "groupName": "flyway",
       "matchPackageNames": [
         "flyway"
